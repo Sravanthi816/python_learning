@@ -378,3 +378,207 @@ print(total_sum())
 print(total_sum(100))
 
 print(total_sum(10, 20, 30, 40, 50))
+
+"""
+
+Python Functions - *args and **kwargs Practice
+
+Author: Sravanthi Gulla
+
+Description:
+
+This file demonstrates how to use:
+
+- **kwargs
+
+- *args and **kwargs together
+
+- Dictionary creation
+
+- Dynamic function arguments
+
+- Building configuration strings
+
+"""
+
+# ---------------------------------------------------------
+
+# 18. Display Configuration using **kwargs
+
+# ---------------------------------------------------------
+
+def show_config(**kwargs):
+
+    """
+
+    Print all configuration settings passed as keyword arguments.
+
+    Args:
+
+        **kwargs: Any number of keyword arguments.
+
+    """
+
+    print("Configuration Settings")
+
+    for key, value in kwargs.items():
+
+        print(f"{key}: {value}")
+
+show_config(
+
+    host="localhost",
+
+    port=5432,
+
+    timeout=30
+
+)
+
+# ---------------------------------------------------------
+
+# 19. Count Keyword Arguments
+
+# ---------------------------------------------------------
+
+def count_kwargs(**kwargs):
+
+    """
+
+    Return the number of keyword arguments received.
+
+    Args:
+
+        **kwargs: Any number of keyword arguments.
+
+    Returns:
+
+        int: Number of keyword arguments.
+
+    """
+
+    return len(kwargs)
+
+print("\nCount Keyword Arguments")
+
+print(count_kwargs(a=1, b=2, c=3))
+
+print(count_kwargs())
+
+# ---------------------------------------------------------
+
+# 20. Build Database Connection String
+
+# ---------------------------------------------------------
+
+def build_connection_string(**kwargs):
+
+    """
+
+    Build a database connection string from keyword arguments.
+
+    Example:
+
+        host=localhost;port=5432;dbname=mydb
+
+    """
+
+    pairs = []
+
+    for key, value in kwargs.items():
+
+        pairs.append(f"{key}={value}")
+
+    connection_string = ";".join(pairs)
+
+    return connection_string
+
+print("\nConnection Strings")
+
+config1 = build_connection_string(
+
+    host="localhost",
+
+    port=5432,
+
+    dbname="mydb"
+
+)
+
+print(config1)
+
+config2 = build_connection_string(
+
+    host="10.0.0.5",
+
+    user="admin",
+
+    sslmode="require",
+
+    timeout=60
+
+)
+
+print(config2)
+
+# ---------------------------------------------------------
+
+# 21. Employee Record using *args and **kwargs
+
+# ---------------------------------------------------------
+
+def employee_record(name, *skills, **attributes):
+
+    """
+
+    Create an employee record.
+
+    Args:
+
+        name (str):
+
+            Employee name.
+
+        *skills:
+
+            Employee skills.
+
+        **attributes:
+
+            Additional employee information.
+
+    Returns:
+
+        dict: Employee record.
+
+    """
+
+    return {
+
+        "name": name,
+
+        "skills": skills,
+
+        "attributes": attributes,
+
+    }
+
+employee = employee_record(
+
+    "Sravanthi",
+
+    "Python",
+
+    "SQL",
+
+    "Cloud",
+
+    department="Data",
+
+    salary=50000
+
+)
+
+print("\nEmployee Record")
+
+print(employee)
