@@ -242,3 +242,139 @@ def filter_greater_than(numbers, limit):
 
 
 print(filter_greater_than([5, 12, 8, 20, 3], 10))
+
+# ---------------------------------------------------------
+
+# 15. Find the Minimum and Maximum Values
+
+# ---------------------------------------------------------
+
+def min_max(numbers):
+
+    """
+
+    Return the minimum and maximum values from a list.
+
+    Args:
+
+        numbers (list): A list of numbers.
+
+    Returns:
+
+        tuple:
+
+            (minimum, maximum) if the list is not empty.
+
+            (None, None) if the list is empty.
+
+    """
+
+    if not numbers:
+
+        return None, None
+
+    min_value = max_value = numbers[0]
+
+    for number in numbers[1:]:
+
+        if number < min_value:
+
+            min_value = number
+
+        elif number > max_value:
+
+            max_value = number
+
+    return min_value, max_value
+
+numbers = [4, 1, 9, 2]
+
+print("Minimum and Maximum Values")
+
+print(min_max(numbers))
+
+print(min_max([]))
+
+# ---------------------------------------------------------
+
+# 16. Variable Scope (Global Variable Example)
+
+# ---------------------------------------------------------
+
+# NOTE:
+
+# This example demonstrates the use of the 'global' keyword.
+
+# In real-world applications, modifying global variables is generally
+
+# discouraged. Passing values as function arguments is usually preferred.
+
+count = 10
+
+def update_count():
+
+    """
+
+    Increment the global variable 'count' by 1.
+
+    Returns:
+
+        int: The updated value of count.
+
+    """
+
+    global count
+
+    count += 1
+
+    return count
+
+print("\nGlobal Variable Example")
+
+print(update_count())
+
+print(update_count())
+
+print(update_count())
+
+# ---------------------------------------------------------
+
+# 17. Flexible Number of Arguments (*args)
+
+# ---------------------------------------------------------
+
+def total_sum(*args):
+
+    """
+
+    Return the sum of all positional arguments.
+
+    Args:
+
+        *args: Any number of numeric arguments.
+
+    Returns:
+
+        int or float: Sum of all arguments.
+
+    """
+
+    total = 0
+
+    for number in args:
+
+        total += number
+
+    return total
+
+print("\nUsing *args")
+
+print(total_sum(1, 2, 3))
+
+print(total_sum(5, 10, 15))
+
+print(total_sum())
+
+print(total_sum(100))
+
+print(total_sum(10, 20, 30, 40, 50))
