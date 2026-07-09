@@ -1,0 +1,3 @@
+Python is powerful
+Python is easy to learn
+Automation saves time

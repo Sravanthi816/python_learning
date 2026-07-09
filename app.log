@@ -1,0 +1,5 @@
+INFO: server started
+ERROR: connection failed
+INFO: retrying
+ERROR: timeout
+INFO: connected
