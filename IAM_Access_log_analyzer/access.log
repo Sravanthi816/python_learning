@@ -1,0 +1,16 @@
+2026-07-09 09:15:23 LOGIN_SUCCESS user=shravanthi
+2026-07-09 09:16:01 LOGIN_FAILED user=unknown_user
+2026-07-09 09:20:11 ACCESS_GRANTED user=shravanthi resource=payroll_db
+2026-07-09 09:32:45 LOGIN_FAILED user=ravi
+2026-07-09 09:33:10 LOGIN_FAILED user=ravi
+2026-07-09 09:45:02 ACCESS_REVOKED user=ravi resource=admin_panel
+2026-07-09 10:02:44 LOGIN_FAILED user=shravanthi
+2026-07-09 10:03:15 LOGIN_FAILED user=shravanthi
+2026-07-09 10:10:00 LOGIN_SUCCESS user=kumar
+2026-07-09 10:15:30 ACCESS_GRANTED user=kumar resource=hr_db
+
+2026-07-09 10:20:00 LOGIN_SUCCESS user=priya
+this line is broken and missing fields
+2026-07-09 10:25:44 ACCESS_REVOKED user=priya resource=finance_db
+2026-07-09 10:30:12 LOGIN_FAILED user=unknown_user
+2026-07-09 10:35:00 LOGIN_SUCCESS user=shravanthi
