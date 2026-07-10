@@ -6,8 +6,8 @@ def log_analyzer(filename):
                 parts=line.split()
                 if len(parts) >= 4:
                     event_type = parts[2]
-                    user_name=parts[3]
                     if event_type == "LOGIN_FAILED":
+                        user_name=parts[3].split("=")[1]
                         counts[user_name] = counts.get(user_name, 0) + 1
             flagged_users = {}
             for user_name, count in counts.items():
